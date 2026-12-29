@@ -2,7 +2,7 @@ package edn.stratodonut.drivebywire.compat;
 
 import com.mojang.datafixers.util.Pair;
 import edn.stratodonut.drivebywire.wire.ShipWireNetworkManager;
-import com.simibubi.create.foundation.utility.WorldAttached;
+import net.createmod.catnip.data.WorldAttached;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
