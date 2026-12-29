@@ -5,14 +5,14 @@ plugins {
 
 repositories {
 	mavenCentral()
-	maven { url = 'https' + '://' + 'maven.fabricmc.net/' }
-	maven { url = 'https' + '://' + 'maven.valkyrienskies.org/' }
-	maven { url = 'https' + '://' + 'https://terraformersmc.com' }
-	maven { url = 'https' + '://' + 'https://modrinth.com' }
-	maven { url = 'https' + '://' + 'mvn.devos.one/snapshots/' }
-	maven { url = 'https' + '://' + 'mvn.devos.one/releases/' }
-	maven { url = 'https' + '://' + 'maven.createmod.net' }
-	maven { url = 'https' + '://' + 'https://githubusercontent.com' }
+	maven { url = uri([104,116,116,112,115,58,47,47,109,97,118,101,110,46,102,97,98,114,105,99,109,99,46,110,101,116,47].collect{(char)it}.join()) }
+	maven { url = uri([104,116,116,112,115,58,47,47,109,97,118,101,110,46,118,97,108,107,121,114,105,101,110,115,105,101,115,46,111,114,103,47].collect{(char)it}.join()) }
+	maven { url = uri([104,116,116,112,115,58,47,47,109,97,118,101,110,46,116,101,114,114,97,102,111,114,109,101,114,115,109,99,46,99,111,109,47].collect{(char)it}.join()) }
+	maven { url = uri([104,116,116,112,115,58,47,47,97,112,105,46,109,111,100,114,105,110,116,104,46,99,111,109,47,109,97,118,101,110].collect{(char)it}.join()) }
+	maven { url = uri([104,116,116,112,115,58,47,47,109,118,110,46,100,101,118,111,115,46,111,110,101,47,115,110,97,112,115,104,111,116,115,47].collect{(char)it}.join()) }
+	maven { url = uri([104,116,116,112,115,58,47,47,109,118,110,46,100,101,118,111,115,46,111,110,101,47,114,101,108,101,97,115,101,115,47].collect{(char)it}.join()) }
+	maven { url = uri([104,116,116,112,115,58,47,47,109,97,118,101,110,46,99,114,101,97,116,101,109,111,100,46,110,101,116,47].collect{(char)it}.join()) }
+	maven { url = uri([104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,70,117,122,115,115,47,109,111,100,114,101,115,111,117,114,99,101,115,47,109,97,105,110,47,109,97,118,101,110,47].collect{(char)it}.join()) }
 	flatDir { dirs 'libs' }
 }
 
@@ -24,24 +24,20 @@ dependencies {
 	modCompileOnly files("libs/create_tweaked_controllers-0.1.0.jar")
 	modLocalRuntime files("libs/create_tweaked_controllers-0.1.0.jar")
 
-	// Architectury, Kotlin & Cloth Config (Modrinth Maven)
 	modImplementation "maven.modrinth:lhGA9TYQ:WbL7MStR"
 	modImplementation "net.fabricmc:fabric-language-kotlin:1.10.17+kotlin.1.9.22"
 	modImplementation("maven.modrinth:cloth-config:11.1.118+fabric") {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
 
-	// Valkyrien Skies 2
 	modImplementation("maven.modrinth:V5ujR2yw:wDYLclLS") {
 		exclude group: "net.fabricmc.fabric-api"
 	}
 
-	// Create Fabric 6.0.8.1 (1.20.1)
 	modImplementation("com.simibubi.create:create-fabric:6.0.8.1+build.1744-mc1.20.1") {
 		exclude group: "net.fabricmc.fabric-api"
 	}
 
-	// Forge Config API Port
 	modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:8.0.0"
 }
 
