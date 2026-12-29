@@ -226,4 +226,68 @@ public class ClientWireNetworkHandler {
             SAME_SOURCE_DIFFERENT_CHANNEL(ChatFormatting.DARK_GRAY.getColor());
             private final int color;
             WIRE(int c) { this.color = c; }
-            
+                        @Override public int getColor() { return color; }
+        }
+        enum SOURCE implements LineColor {
+            SELECTED(ArmInteractionPoint.Mode.TAKE.getColor()),
+            SAME_NETWORK(0x577278);
+            private final int color;
+            SOURCE(int c) { this.color = c; }
+            @Override public int getColor() { return color; }
+        }
+        enum SINK implements LineColor {
+            SELECTED(ArmInteractionPoint.Mode.DEPOSIT.getColor()),
+            SAME_SOURCE_DIFFERENT_CHANNEL(ChatFormatting.DARK_GRAY.getColor());
+            private final int color;
+            SINK(int c) { this.color = c; }
+            @Override public int getColor() { return color; }
+        }
+    }
+    private static void drawOutlines(Level level, @Nullable BlockPos selectedSource,
+                                     @Nonnull Map<Long, Map<String, Set<WireNetworkSink>>> network, @Nullable String currentChannel) {
+        for (long source : network.keySet()) {
+            Map<String, Set<WireNetworkSink>> netFromSource = network.get(source);
+            if (selectedSource != null && source == selectedSource.asLong()) {
+                for (String channel : netFromSource.keySet()) {
+                    if (channel.equals(currentChannel)) continue;
+                    for (WireNetworkSink sinks : netFromSource.get(channel)) {
+                        drawConnection(level, selectedSource, BlockPos.of(sinks.getPosition()), Direction.from3DDataValue(sinks.getDirection()),
+                                LineColor.SINK.SAME_SOURCE_DIFFERENT_CHANNEL.getColor(), LineColor.WIRE.SAME_SOURCE_DIFFERENT_CHANNEL.getColor());
+                    }
+                }
+                if (netFromSource.containsKey(currentChannel)) {
+                    for (WireNetworkSink sinks : netFromSource.get(currentChannel)) {
+                        drawConnection(level, selectedSource, BlockPos.of(sinks.getPosition()), Direction.from3DDataValue(sinks.getDirection()),
+                                LineColor.SINK.SELECTED.getColor(), LineColor.WIRE.SELECTED.getColor());
+                    }
+                }
+            } else {
+                drawOutline(level, BlockPos.of(source), LineColor.SOURCE.SAME_NETWORK.getColor());
+            }
+        }
+    }
+    private static void drawConnection(Level level, BlockPos start, BlockPos end, Direction dir, int faceColor, int wireColor) {
+        drawOutlineFace(level, end, dir, faceColor);
+        Outliner.getInstance().showLine(
+                Pair.of("wireConnection", Pair.of(end, dir)),
+                VSGameUtilsKt.toWorldCoordinates(level, Vec3.atCenterOf(start)),
+                VSGameUtilsKt.toWorldCoordinates(level, Vec3.atCenterOf(end).add(new Vec3(dir.step().mul(0.5f))))
+        ).colored(wireColor);
+    }
+    private static void drawOutlineFace(Level level, BlockPos pos, Direction dir, int color) {
+        Outliner.getInstance().showAABB(Pair.of("wireFace", BlockFace.of(pos, dir)), FaceOutlines.getOutline(dir).move(pos))
+                .colored(color)
+                .lineWidth(1 / 16f);
+    }
+    private static final AABB UNIT_CUBE = AABB.unitCubeFromLowerCorner(Vec3.ZERO);
+    private static void drawOutline(Level level, BlockPos pos, int color) {
+        BlockState state = level.getBlockState(pos);
+        AABB box = state.getShape(level, pos).isEmpty() ? UNIT_CUBE : state.getShape(level, pos).bounds();
+        Outliner.getInstance().showAABB(Pair.of("wireBlock", pos), box.move(pos))
+                .colored(color)
+                .lineWidth(1 / 16f);
+    }
+    public static @Nonnull String getCurrentChannel() {
+        return channelSet.currentChannel();
+    }
+}
